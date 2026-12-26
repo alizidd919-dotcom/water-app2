@@ -1,0 +1,11 @@
+{
+  "name": "مشروع الماء (WaterAppV10)",
+  "short_name": "مشروع الماء",
+  "description": "نظام إدارة المشتركين وقراءات عدادات المياه والتحصيل والفواتير",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0D9488",
+  "dir": "rtl",
+  "lang": "ar"
+}

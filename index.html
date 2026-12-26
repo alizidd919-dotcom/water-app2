@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>مشروع الماء (WaterAppV10) — تطبيق الجوال</title>
+  <style>
+    :root {
+      --bg-main: #0F172A;
+      --bg-app: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --accent: #0D9488;
+      --accent-dark: #0F766E;
+      --gold: #D97706;
+      --danger: #BE123C;
+      --purple: #4F46E5;
+      --wa: #15803D;
+      --sms: #0284C7;
+      --text-dark: #1E293B;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --highlight: #CCFBF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-dark);
+      direction: rtl;
+    }
+
+    .topbar {
+      background: var(--bg-main);
+      color: #fff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      background: var(--gold);
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px;
+      padding-bottom: 90px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bg-main);
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--bg-app);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .flex-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #F8FAFC;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      background: #fff;
+    }
+
+    .grid-rtl {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      direction: rtl;
+    }
+
+    @media (max-width: 680px) {
+      .grid-rtl {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .preview-box {
+      margin-top: 8px;
+      background: var(--highlight);
+      color: var(--accent-dark);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.65;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-accent { background: var(--accent); }
+    .btn-dark { background: var(--bg-main); }
+    .btn-gold { background: var(--gold); }
+    .btn-danger { background: var(--danger); }
+    .btn-purple { background: var(--purple); }
+    .btn-wa { background: var(--wa); }
+    .btn-sms { background: var(--sms); }
+    .btn-muted { background: #64748B; }
+
+    .table-box {
+      width: 100%;
+      overflow-x: auto;
+      direction: rtl;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table.sheet {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+      direction: rtl;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    table.sheet th {
+      background: var(--bg-main);
+      color: #fff;
+      padding: 8px 6px;
+      text-align: center;
+      white-space: nowrap;
+      border-left: 1px solid #1E293B;
+    }
+
+    table.sheet td {
+      padding: 7px 6px;
+      text-align: center;
+      border-bottom: 1px solid #E2E8F0;
+      border-left: 1px solid #F1F5F9;
+      white-space: nowrap;
+    }
+
+    table.sheet tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    table.sheet tr.selected td {
+      background: #CCFBF1 !important;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      background: var(--bg-main);
+      color: #F8FAFC;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 60;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-panel {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 620px;
+      margin: 14px auto;
+      padding: 14px;
+    }
+
+    .receipt-box {
+      margin: 10px auto;
+      background: #fff;
+      color: #000;
+      border: 1px dashed #334155;
+      padding: 7px;
+      direction: rtl;
+    }
+
+    .r-80 { width: 300px; font-size: 12px; }
+    .r-58 { width: 215px; font-size: 10.5px; }
+
+    .receipt-box h3 {
+      margin: 2px 0 4px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .receipt-meta {
+      text-align: center;
+      font-size: 11px;
+      border-bottom: 1px dashed #000;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .receipt-table th, .receipt-table td {
+      border: 1px solid #334155;
+      padding: 4px 5px;
+      text-align: right;
+    }
+
+    .receipt-table th {
+      background: #F1F5F9;
+      width: 52%;
+    }
+
+    .receipt-total th, .receipt-total td {
+      background: #E2E8F0;
+      font-weight: 700;
+    }
+
+    .pdf-print-sheet {
+      display: none;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printTarget, #printTarget * { visibility: visible !important; }
+      #printTarget {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        margin: 0 !important;
+        padding: 2mm !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      body.printing-sheet #printTarget { display: none !important; }
+      body.printing-sheet #pdfSheetTarget,
+      body.printing-sheet #pdfSheetTarget * { visibility: visible !important; }
+      body.printing-sheet #pdfSheetTarget {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 4mm !important;
+      }
+      @page { margin: 2mm; }
+    }
+
+    .chk-col {
+      width: 34px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>💧 مشروع الماء (WaterAppV10) — الجوال</h1>
+    <div class="badges">
+      <span class="badge" id="mBadge">الشهر: 2026-12 — ديسمبر</span>
+      <span class="badge badge-gold" id="uBadge">Administrator</span>
+      <button class="btn btn-purple" style="padding:5px 9px;" onclick="openSettings()">⚙️ الإعدادات</button>
+      <button class="btn btn-danger" style="padding:5px 9px;" onclick="exitApp()">🚪 خروج</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="flex-bar">
+        <div style="flex:1.4; min-width:165px;">
+          <label>الشهر (YYYY-MM) واسم الشهر</label>
+          <div class="flex-bar" style="gap:5px;">
+            <input type="text" id="mInput" value="2026-12" style="width:95px; text-align:center; font-weight:700;" oninput="syncMonthNameInput()" />
+            <input type="text" id="mNameInput" placeholder="اسم الشهر..." style="flex:1; min-width:90px; font-weight:700;" />
+          </div>
+        </div>
+        <div style="flex:1; min-width:130px;">
+          <label>الحساب / المستخدم</label>
+          <select id="uSelect" onchange="switchUserPrompt()">
+            <option value="Administrator">Administrator</option>
+            <option value="Collector">Collector</option>
+          </select>
+        </div>
+        <div style="flex:2; min-width:160px;">
+          <label>🔍 بحث باسم المشترك أو الرقم</label>
+          <input type="text" id="sInput" placeholder="ابحث هنا..." oninput="renderRows()" />
+        </div>
+      </div>
+
+      <div class="flex-bar" style="margin-top:10px;">
+        <button class="btn btn-accent" onclick="loadMonth()">عرض الكشف</button>
+        <button class="btn btn-muted" onclick="prevMonth()">⏮ الشهر السابق</button>
+        <button class="btn btn-gold" onclick="carryMonth()">⏭ ترحيل</button>
+        <select id="savedMonthsSelect" onchange="jumpToSavedMonth()" style="width:auto; min-width:130px; padding:7px 8px; font-size:12px; font-weight:700;">
+          <option value="">📅 الشهور المحفوظة</option>
+        </select>
+        <button class="btn btn-dark" onclick="showReceipt('80mm')">🖨 طباعة فاتورة 80mm</button>
+        <button class="btn btn-dark" onclick="showReceipt('58mm')">🖨 طباعة فاتورة 58mm</button>
+        <button class="btn btn-accent" onclick="saveSheetPdf()">📄 حفظ الكشف PDF</button>
+        <button class="btn btn-purple" onclick="showSync()">🔄 مزامنة (v10)</button>
+        <button class="btn btn-wa" onclick="openMsgModal('wa')">💬 واتساب</button>
+        <button class="btn btn-sms" onclick="openMsgModal('sms')">✉️ SMS</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>بيانات المشترك والوحدات</span>
+        <span id="selStatus" style="font-size:11px; color:var(--accent-dark);">سجل جديد</span>
+      </div>
+
+      <div class="grid-rtl">
+        <div>
+          <label>اسم المشترك</label>
+          <input type="text" id="f_name" placeholder="اسم المشترك" />
+        </div>
+        <div>
+          <label>رقم الهاتف</label>
+          <div class="flex-bar" style="gap:4px;">
+            <input type="tel" id="f_phone" placeholder="77xxxxxxx" style="flex:1;" />
+            <button type="button" class="btn btn-accent" style="padding:7px 8px;" title="اختيار من جهات الاتصال" onclick="pickFromContacts()">📇</button>
+            <input type="file" id="contactVcfInput" accept=".vcf,text/vcard" style="display:none;" onchange="handleVcfFile(event)" />
+          </div>
+        </div>
+        <div>
+          <label>الوحدات السابقة</label>
+          <input type="number" step="any" id="f_prev" value="0" oninput="calcPreview()" />
+        </div>
+        <div>
+          <label>الوحدات الحالية</label>
+          <input type="number" step="any" id="f_curr" value="0" oninput="calcPreview()" />
+        </div>
+        <div>
+          <label>كم سيدفع وحدات</label>
+          <input type="number" step="any" id="f_pay" value="0" oninput="calcPreview()" />
+        </div>
+        <div>
+          <label>مبلغ الوحدة</label>
+          <input type="number" step="any" id="f_price" value="1000" oninput="calcPreview()" />
+        </div>
+        <div>
+          <label>الخصم</label>
+          <input type="number" step="any" id="f_disc" value="0" oninput="calcPreview()" />
+        </div>
+        <div>
+          <label>ملاحظات</label>
+          <input type="text" id="f_notes" placeholder="ملاحظات..." />
+        </div>
+      </div>
+
+      <div class="preview-box" id="prevBanner">
+        الاستهلاك: 0 | إجمالي المدفوع (وحدات): 0 | المبلغ المستلم (بعد الخصم): 0.00
+      </div>
+
+      <div class="flex-bar" style="margin-top:10px;">
+        <button class="btn btn-dark" onclick="addItem()">➕ إضافة مشترك</button>
+        <button class="btn btn-accent" onclick="saveItem()">💾 حفظ التعديل</button>
+        <button class="btn btn-danger" onclick="delItem()">🗑 حذف</button>
+        <button class="btn btn-muted" onclick="clearInputs()">مسح الحقول</button>
+        <button class="btn btn-gold" onclick="openNoteModal()">📝 ملاحظة (للجميع أو محددة)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>كشف المشتركين (اضغط على الصف لتحديده أو استخدم المربعات لإرسال رسائل لعدة مشتركين)</span>
+        <div class="flex-bar">
+          <button class="btn btn-muted" style="padding:4px 8px; font-size:11px;" onclick="selectAllRows(true)">تحديد الكل</button>
+          <button class="btn btn-muted" style="padding:4px 8px; font-size:11px;" onclick="selectAllRows(false)">إلغاء التحديد</button>
+          <span id="cntBadge" style="font-size:11px; color:var(--text-muted);">0 مشترك</span>
+        </div>
+      </div>
+      <div class="table-box">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th class="chk-col"><input type="checkbox" id="masterChk" onchange="selectAllRows(this.checked)" /></th>
+              <th>م</th>
+              <th>اسم المشترك</th>
+              <th>رقم الهاتف</th>
+              <th>الوحدات السابقة</th>
+              <th>الوحدات الحالية</th>
+              <th>الاستهلاك</th>
+              <th>كم سيدفع</th>
+              <th>إجمالي المدفوع</th>
+              <th>مبلغ الوحدة</th>
+              <th>الخصم</th>
+              <th>المبلغ المستلم</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody id="sheetBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="summary-box" id="sumBanner">الإجمالي العام: ...</div>
+  </div>
+
+  <!-- منطقة طباعة الكشف PDF -->
+  <div id="pdfSheetTarget" class="pdf-print-sheet"></div>
+
+  <!-- نافذة الفاتورة -->
+  <div class="modal-bg" id="recModal">
+    <div class="modal-panel">
+      <div class="flex-bar" style="justify-content:space-between; margin-bottom:8px;">
+        <strong>معاينة الفاتورة للطباعة المتنقلة</strong>
+        <div class="flex-bar">
+          <button class="btn btn-muted" onclick="setMode('80mm')">80mm</button>
+          <button class="btn btn-muted" onclick="setMode('58mm')">58mm</button>
+          <button class="btn btn-danger" onclick="hideModal('recModal')">✕</button>
+        </div>
+      </div>
+
+      <div id="printTarget" class="receipt-box r-80">
+        <h3>فاتورة استهلاك المياه</h3>
+        <div class="receipt-meta" id="recMeta"></div>
+        <table class="receipt-table" id="recTable"></table>
+      </div>
+
+      <div class="flex-bar" style="justify-content:center; margin-top:12px;">
+        <button class="btn btn-accent" style="padding:10px 20px; font-size:14px;" onclick="printReceiptNow()">
+          🖨 طباعة الآن عبر الهاتف / الطابعة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة المزامنة -->
+  <div class="modal-bg" id="syncModal">
+    <div class="modal-panel">
+      <div class="flex-bar" style="justify-content:space-between; margin-bottom:8px;">
+        <strong>مزامنة بيانات الشهر (متوافق مع JSON / v10)</strong>
+        <button class="btn btn-danger" onclick="hideModal('syncModal')">✕</button>
+      </div>
+
+      <label>تصدير بيانات الشهر الحالي (انسخه أو احفظه):</label>
+      <textarea id="expArea" rows="4" readonly></textarea>
+      <div class="flex-bar" style="margin-top:6px; margin-bottom:12px;">
+        <button class="btn btn-accent" onclick="copyExp()">📋 نسخ الكود</button>
+        <button class="btn btn-gold" onclick="downloadSyncJson()">💾 تحميل ملف JSON</button>
+      </div>
+
+      <label>استيراد كود أو ملف JSON لتحديث الجدول:</label>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" onchange="readJsonFile(event)" style="margin-bottom:6px;" />
+      <textarea id="impArea" rows="4" placeholder="الصق كود JSON هنا..."></textarea>
+      <div class="flex-bar" style="margin-top:6px;">
+        <button class="btn btn-purple" onclick="applyImp()">✅ تطبيق البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إرسال الرسائل (واتساب / SMS) مع تحديد المضمون ونطاق الإرسال -->
+  <div class="modal-bg" id="msgModal">
+    <div class="modal-panel">
+      <div class="flex-bar" style="justify-content:space-between; margin-bottom:8px;">
+        <strong id="msgModalTitle">إرسال رسائل للمشتركين</strong>
+        <button class="btn btn-danger" onclick="hideModal('msgModal')">✕</button>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <label>إرسال إلى:</label>
+        <select id="msgTargetScope" onchange="refreshMsgPreview()">
+          <option value="selected">المحددون / المحدد فقط</option>
+          <option value="all">جميع المشتركين في الشهر الحالي</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <label>مضمون الرسالة (يمكنك تعديله بالكامل — المتغيرات: {الاسم} {الشهر} {السابق} {الحالي} {الاستهلاك} {المدفوع} {المبلغ} {ملاحظات}):</label>
+        <textarea id="msgTemplateInput" rows="6" oninput="refreshMsgPreview()"></textarea>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>معاينة الرسالة لأول مستلم:</label>
+        <div id="msgPreviewBox" style="background:#F8FAFC; border:1px solid var(--border); border-radius:7px; padding:8px; font-size:12px; white-space:pre-line;"></div>
+      </div>
+
+      <div id="batchLinksBox" class="flex-bar" style="margin-bottom:10px;"></div>
+
+      <div class="flex-bar" style="justify-content:flex-end;">
+        <button class="btn btn-accent" onclick="saveCustomTemplate()">💾 حفظ المضمون</button>
+        <button id="sendMsgActionBtn" class="btn btn-wa" onclick="executeMsgSend()">إرسال الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الملاحظات (للجميع أو على حدة) -->
+  <div class="modal-bg" id="noteModal">
+    <div class="modal-panel">
+      <div class="flex-bar" style="justify-content:space-between; margin-bottom:8px;">
+        <strong>إضافة / تحديث ملاحظة للمشتركين</strong>
+        <button class="btn btn-danger" onclick="hideModal('noteModal')">✕</button>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <label>نطاق تطبيق الملاحظة:</label>
+        <select id="noteScope">
+          <option value="single">المشترك المحدد حالياً</option>
+          <option value="checked">المشتركون المحددون بالمربعات</option>
+          <option value="all">جميع المشتركين في الشهر الحالي</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>نص الملاحظة:</label>
+        <input type="text" id="bulkNoteText" placeholder="اكتب الملاحظة هنا..." />
+      </div>
+
+      <div class="flex-bar" style="justify-content:flex-end;">
+        <button class="btn btn-gold" onclick="applyNoteToScope()">✅ تطبيق الملاحظة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة كلمات المرور والإعدادات -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal-panel">
+      <div class="flex-bar" style="justify-content:space-between; margin-bottom:8px;">
+        <strong>إعدادات التطبيق وكلمات المرور</strong>
+        <button class="btn btn-danger" onclick="hideModal('settingsModal')">✕</button>
+      </div>
+
+      <div class="grid-rtl" style="grid-template-columns: repeat(2, 1fr);">
+        <div>
+          <label>اسم الحساب الأول (المدير)</label>
+          <input type="text" id="userAdminNameInput" />
+        </div>
+        <div>
+          <label>كلمة مرور الحساب الأول</label>
+          <input type="password" id="passAdminInput" />
+        </div>
+        <div>
+          <label>اسم الحساب الثاني (المحصّل)</label>
+          <input type="text" id="userCollectorNameInput" />
+        </div>
+        <div>
+          <label>كلمة مرور الحساب الثاني</label>
+          <input type="password" id="passCollectorInput" />
+        </div>
+        <div>
+          <label>سعر الوحدة الافتراضي</label>
+          <input type="number" step="any" id="defPriceInput" />
+        </div>
+        <div>
+          <label>اسم الجهة / المشروع</label>
+          <input type="text" id="orgNameInput" />
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <label>قالب الرسالة الافتراضي:</label>
+        <textarea id="defMsgTplInput" rows="4"></textarea>
+      </div>
+
+      <div class="flex-bar" style="margin-top:10px; justify-content:flex-end;">
+        <button class="btn btn-accent" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "water_app_v10_mobile_store";
+    const ARABIC_MONTHS = {
+      "01": "يناير",
+      "02": "فبراير",
+      "03": "مارس",
+      "04": "أبريل",
+      "05": "مايو",
+      "06": "يونيو",
+      "07": "يوليو",
+      "08": "أغسطس",
+      "09": "سبتمبر",
+      "10": "أكتوبر",
+      "11": "نوفمبر",
+      "12": "ديسمبر"
+    };
+
+    const DEFAULT_MSG_TPL =
+`الأخ/ {الاسم}
+إشعار استهلاك المياه ({الشهر}):
+- الوحدات السابقة: {السابق}
+- الوحدات الحالية: {الحالي}
+- الاستهلاك: {الاستهلاك}
+- المبلغ: {المبلغ}
+{ملاحظات}`;
+
+    let db = {
+      month: "2026-12",
+      monthNames: {
+        "2026-12": "ديسمبر"
+      },
+      user: "Administrator",
+      users: {
+        admin: "Administrator",
+        collector: "Collector"
+      },
+      selectedId: null,
+      checkedIds: [],
+      passwords: {
+        Administrator: "1234",
+        Collector: "0000"
+      },
+      settings: {
+        defaultPrice: 1000,
+        orgName: "مشروع الماء",
+        msgTemplate: DEFAULT_MSG_TPL
+      },
+      data: {
+        "2026-12": []
+      }
+    };
+
+    let activeMsgChannel = "wa";
+
+    function inferArabicMonthName(ym) {
+      if (!ym) return "";
+      if (db.monthNames && db.monthNames[ym]) return db.monthNames[ym];
+      const parts = ym.split("-");
+      if (parts.length === 2) {
+        const mm = parts[1].padStart(2, "0");
+        if (ARABIC_MONTHS[mm]) return ARABIC_MONTHS[mm];
+      }
+      return "";
+    }
+
+    function syncMonthNameInput() {
+      const ym = document.getElementById("mInput").value.trim();
+      const inferred = inferArabicMonthName(ym);
+      if (inferred) {
+        document.getElementById("mNameInput").value = inferred;
+      }
+    }
+
+    function getMonthLabel(ym) {
+      const mName = (document.getElementById("mNameInput")?.value || "").trim() || inferArabicMonthName(ym);
+      return mName ? `${ym} — ${mName}` : ym;
+    }
+
+    function boot() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.data) {
+            db = {
+              ...db,
+              ...parsed,
+              monthNames: { ...(db.monthNames || {}), ...(parsed.monthNames || {}) },
+              passwords: { ...(db.passwords || {}), ...(parsed.passwords || {}) },
+              settings: { ...(db.settings || {}), ...(parsed.settings || {}) },
+              checkedIds: Array.isArray(parsed.checkedIds) ? parsed.checkedIds : []
+            };
+          }
+        }
+      } catch (e) {}
+
+      if (!db.users) db.users = { admin: "Administrator", collector: "Collector" };
+      refreshUserSelectOptions();
+      const m = db.month || "2026-12";
+      document.getElementById("mInput").value = m;
+      document.getElementById("mNameInput").value = db.monthNames[m] || inferArabicMonthName(m) || "ديسمبر";
+      document.getElementById("uSelect").value = db.user || db.users.admin;
+      document.getElementById("uBadge").textContent = db.user || db.users.admin;
+      document.getElementById("f_price").value = db.settings.defaultPrice ?? 1000;
+      if (!db.data[m]) db.data[m] = [];
+      refreshSavedMonthsDropdown();
+      persist();
+      renderRows();
+    }
+
+    function persist() {
+      localStorage.setItem(KEY, JSON.stringify(db));
+    }
+
+    function num(v) {
+      const n = parseFloat(v);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function rowCalc(r) {
+      const cons = num(r.curr) - num(r.prev);
+      const paidUnits = num(r.prev) + num(r.pay);
+      const recv = (num(r.pay) * num(r.price)) - num(r.disc);
+      return { cons, paidUnits, recv };
+    }
+
+    function refreshUserSelectOptions() {
+      const adminName = db.users?.admin || "Administrator";
+      const collName = db.users?.collector || "Collector";
+      const sel = document.getElementById("uSelect");
+      const current = db.user || adminName;
+      sel.innerHTML = "";
+      [adminName, collName].forEach((uname, idx) => {
+        const opt = document.createElement("option");
+        opt.value = uname;
+        opt.textContent = idx === 0 ? `${uname} (المدير)` : `${uname} (المحصّل)`;
+        sel.appendChild(opt);
+      });
+      if (current !== adminName && current !== collName) {
+        db.user = adminName;
+      }
+      sel.value = db.user || adminName;
+      document.getElementById("uBadge").textContent = db.user;
+    }
+
+    function refreshSavedMonthsDropdown() {
+      const sel = document.getElementById("savedMonthsSelect");
+      if (!sel) return;
+      const months = Object.keys(db.data || {}).sort();
+      sel.innerHTML = '<option value="">📅 الشهور المحفوظة</option>';
+      months.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = getMonthLabel(m);
+        if (m === db.month) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function jumpToSavedMonth() {
+      const sel = document.getElementById("savedMonthsSelect");
+      const targetM = sel.value;
+      if (!targetM) return;
+      db.month = targetM;
+      document.getElementById("mInput").value = targetM;
+      const mName = db.monthNames[targetM] || inferArabicMonthName(targetM);
+      document.getElementById("mNameInput").value = mName;
+      db.selectedId = null;
+      if (!db.data[targetM]) db.data[targetM] = [];
+      persist();
+      clearInputs();
+      refreshSavedMonthsDropdown();
+      renderRows();
+    }
+
+    function prevMonth() {
+      const parts = db.month.split("-");
+      if (parts.length !== 2) return;
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(y) || isNaN(m)) return;
+      const prevM = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+      db.month = prevM;
+      document.getElementById("mInput").value = prevM;
+      const pName = db.monthNames[prevM] || inferArabicMonthName(prevM);
+      document.getElementById("mNameInput").value = pName;
+      if (!db.data[prevM]) db.data[prevM] = [];
+      db.selectedId = null;
+      persist();
+      clearInputs();
+      refreshSavedMonthsDropdown();
+      renderRows();
+    }
+
+    function switchUserPrompt() {
+      const targetUser = document.getElementById("uSelect").value;
+      const adminName = db.users?.admin || "Administrator";
+      const collName = db.users?.collector || "Collector";
+      const expectedPass =
+        db.passwords?.[targetUser] ??
+        (targetUser === adminName ? db.passwords?.Administrator : db.passwords?.Collector) ??
+        "";
+      if (expectedPass) {
+        const entered = prompt(`أدخل كلمة المرور لحساب (${targetUser}):`);
+        if (entered === null) {
+          document.getElementById("uSelect").value = db.user;
+          return;
+        }
+        if (entered !== expectedPass) {
+          alert("كلمة المرور غير صحيحة.");
+          document.getElementById("uSelect").value = db.user;
+          return;
+        }
+      }
+      db.user = targetUser;
+      document.getElementById("uBadge").textContent = db.user;
+      persist();
+    }
+
+    function openSettings() {
+      const adminName = db.users?.admin || "Administrator";
+      const collName = db.users?.collector || "Collector";
+      const adminPass = db.passwords?.[adminName] || db.passwords?.Administrator || "1234";
+      const pass = prompt(`أدخل كلمة مرور (${adminName}) لفتح الإعدادات:`);
+      if (pass === null) return;
+      if (pass !== adminPass) {
+        return alert("كلمة المرور غير صحيحة.");
+      }
+      document.getElementById("userAdminNameInput").value = adminName;
+      document.getElementById("userCollectorNameInput").value = collName;
+      document.getElementById("passAdminInput").value = adminPass;
+      document.getElementById("passCollectorInput").value = db.passwords?.[collName] || db.passwords?.Collector || "0000";
+      document.getElementById("defPriceInput").value = db.settings.defaultPrice ?? 1000;
+      document.getElementById("orgNameInput").value = db.settings.orgName || "مشروع الماء";
+      document.getElementById("defMsgTplInput").value = db.settings.msgTemplate || DEFAULT_MSG_TPL;
+      document.getElementById("settingsModal").style.display = "block";
+    }
+
+    function saveSettings() {
+      const oldAdmin = db.users?.admin || "Administrator";
+      const oldColl = db.users?.collector || "Collector";
+      const newAdmin = document.getElementById("userAdminNameInput").value.trim() || "Administrator";
+      const newColl = document.getElementById("userCollectorNameInput").value.trim() || "Collector";
+      if (newAdmin === newColl) return alert("يرجى جعل اسم الحساب الأول مختلفاً عن اسم الحساب الثاني.");
+      const pAdmin = document.getElementById("passAdminInput").value.trim();
+      const pColl = document.getElementById("passCollectorInput").value.trim();
+      if (!pAdmin || !pColl) return alert("يرجى إدخال كلمة مرور لكلا المستخدمين.");
+
+      const prevAdminPass = db.passwords?.[oldAdmin] || db.passwords?.Administrator || pAdmin;
+      const prevCollPass = db.passwords?.[oldColl] || db.passwords?.Collector || pColl;
+
+      db.users = { admin: newAdmin, collector: newColl };
+      db.passwords = {
+        ...db.passwords,
+        Administrator: pAdmin,
+        Collector: pColl,
+        [newAdmin]: pAdmin || prevAdminPass,
+        [newColl]: pColl || prevCollPass
+      };
+
+      if (db.user === oldAdmin) db.user = newAdmin;
+      else if (db.user === oldColl) db.user = newColl;
+      else db.user = newAdmin;
+
+      db.settings.defaultPrice = num(document.getElementById("defPriceInput").value || 1000);
+      db.settings.orgName = document.getElementById("orgNameInput").value.trim() || "مشروع الماء";
+      db.settings.msgTemplate = document.getElementById("defMsgTplInput").value || DEFAULT_MSG_TPL;
+      if (!db.selectedId) {
+        document.getElementById("f_price").value = db.settings.defaultPrice;
+        calcPreview();
+      }
+      refreshUserSelectOptions();
+      persist();
+      hideModal("settingsModal");
+      alert("تم حفظ أسماء المستخدمين وكلمات المرور والإعدادات بنجاح.");
+    }
+
+    function exitApp() {
+      if (!confirm("هل تريد الخروج من التطبيق؟")) return;
+      persist();
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.exitApp === "function") {
+          window.AndroidBridge.exitApp();
+          return;
+        }
+      } catch (e) {}
+      try { window.close(); } catch (e) {}
+      document.body.innerHTML = `
+        <div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#0F172A; color:#fff; font-family:Tahoma,Arial,sans-serif; text-align:center; padding:20px;">
+          <h2>تم حفظ البيانات وإنهاء الجلسة</h2>
+          <p style="color:#CBD5E1;">يمكنك إغلاق النافذة أو العودة لتشغيل التطبيق مرة أخرى.</p>
+          <button onclick="location.reload()" style="margin-top:12px; padding:10px 18px; border:none; border-radius:8px; background:#0D9488; color:#fff; font-weight:700; cursor:pointer;">إعادة تشغيل التطبيق</button>
+        </div>
+      `;
+    }
+
+    async function pickFromContacts() {
+      try {
+        if (navigator.contacts && typeof navigator.contacts.select === "function") {
+          const contacts = await navigator.contacts.select(["name", "tel"], { multiple: false });
+          if (contacts && contacts.length > 0) {
+            const c = contacts[0];
+            if (c.name && c.name.length && !document.getElementById("f_name").value.trim()) {
+              document.getElementById("f_name").value = c.name[0];
+            }
+            if (c.tel && c.tel.length) {
+              document.getElementById("f_phone").value = c.tel[0].replace(/\s+/g, "");
+            }
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById("contactVcfInput").click();
+    }
+
+    function handleVcfFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || "");
+        const telMatch = text.match(/TEL[^:]*:([^\r\n]+)/i);
+        const fnMatch = text.match(/FN[^:]*:([^\r\n]+)/i);
+        if (fnMatch && fnMatch[1] && !document.getElementById("f_name").value.trim()) {
+          document.getElementById("f_name").value = fnMatch[1].trim();
+        }
+        if (telMatch && telMatch[1]) {
+          document.getElementById("f_phone").value = telMatch[1].trim().replace(/\s+/g, "");
+        } else {
+          alert("لم يتم العثور على رقم هاتف في ملف جهة الاتصال.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function calcPreview() {
+      const prev = num(document.getElementById("f_prev").value);
+      const curr = num(document.getElementById("f_curr").value);
+      const pay = num(document.getElementById("f_pay").value);
+      const price = num(document.getElementById("f_price").value);
+      const disc = num(document.getElementById("f_disc").value);
+      const cons = curr - prev;
+      const paidUnits = prev + pay;
+      const recv = (pay * price) - disc;
+      document.getElementById("prevBanner").textContent =
+        `الاستهلاك: ${cons} | إجمالي المدفوع (وحدات): ${paidUnits} | المبلغ المستلم (بعد الخصم): ${recv.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function loadMonth() {
+      const m = document.getElementById("mInput").value.trim();
+      if (!m) return;
+      const mName = document.getElementById("mNameInput").value.trim() || inferArabicMonthName(m);
+      db.month = m;
+      if (mName) db.monthNames[m] = mName;
+      document.getElementById("mNameInput").value = mName;
+      db.selectedId = null;
+      if (!db.data[m]) db.data[m] = [];
+      persist();
+      clearInputs();
+      refreshSavedMonthsDropdown();
+      renderRows();
+    }
+
+    function toggleRowCheck(id, checked) {
+      const set = new Set(db.checkedIds || []);
+      if (checked) set.add(id);
+      else set.delete(id);
+      db.checkedIds = Array.from(set);
+      persist();
+    }
+
+    function selectAllRows(checked) {
+      const q = (document.getElementById("sInput").value || "").trim().toLowerCase();
+      const list = db.data[db.month] || [];
+      const rows = q
+        ? list.filter(r => (r.name || "").toLowerCase().includes(q) || (r.phone || "").toLowerCase().includes(q))
+        : list;
+      const set = new Set(db.checkedIds || []);
+      rows.forEach(r => {
+        if (checked) set.add(r.id);
+        else set.delete(r.id);
+      });
+      db.checkedIds = Array.from(set);
+      document.getElementById("masterChk").checked = checked;
+      persist();
+      renderRows();
+    }
+
+    function renderRows() {
+      const mName = (document.getElementById("mNameInput")?.value || "").trim() || inferArabicMonthName(db.month);
+      if (mName) db.monthNames[db.month] = mName;
+      document.getElementById("mBadge").textContent = `الشهر: ${getMonthLabel(db.month)}`;
+
+      const q = (document.getElementById("sInput").value || "").trim().toLowerCase();
+      const list = db.data[db.month] || [];
+      const rows = q
+        ? list.filter(r => (r.name || "").toLowerCase().includes(q) || (r.phone || "").toLowerCase().includes(q))
+        : list;
+
+      const checkedSet = new Set(db.checkedIds || []);
+      const body = document.getElementById("sheetBody");
+      body.innerHTML = "";
+
+      let tPrev = 0, tCurr = 0, tCons = 0, tPaid = 0, tRecv = 0;
+
+      rows.forEach((r, idx) => {
+        const { cons, paidUnits, recv } = rowCalc(r);
+        tPrev += num(r.prev);
+        tCurr += num(r.curr);
+        tCons += cons;
+        tPaid += paidUnits;
+        tRecv += recv;
+
+        const tr = document.createElement("tr");
+        if (r.id === db.selectedId) tr.classList.add("selected");
+        tr.onclick = (e) => {
+          if (e.target && e.target.type === "checkbox") return;
+          pickRow(r.id);
+        };
+
+        const tdChk = document.createElement("td");
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = checkedSet.has(r.id);
+        chk.onchange = () => toggleRowCheck(r.id, chk.checked);
+        tdChk.appendChild(chk);
+        tr.appendChild(tdChk);
+
+        const tdSeq = document.createElement("td");
+        tdSeq.textContent = idx + 1;
+        tdSeq.style.fontWeight = "700";
+        tr.appendChild(tdSeq);
+
+        const vals = [
+          r.name || "",
+          r.phone || "",
+          num(r.prev),
+          num(r.curr),
+          cons,
+          num(r.pay),
+          paidUnits,
+          num(r.price),
+          num(r.disc).toFixed(2),
+          recv.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+          r.notes || ""
+        ];
+
+        vals.forEach((v, i) => {
+          const td = document.createElement("td");
+          td.textContent = v;
+          if (i === 9) td.style.fontWeight = "700";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+
+      document.getElementById("cntBadge").textContent = `${rows.length} مشترك`;
+      document.getElementById("sumBanner").textContent =
+        `الإجمالي العام (${getMonthLabel(db.month)}) | الوحدات السابقة: ${tPrev} | الوحدات الحالية: ${tCurr} | الاستهلاك: ${tCons} | إجمالي المدفوع: ${tPaid} | المبلغ المستلم: ${tRecv.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function pickRow(id) {
+      const r = (db.data[db.month] || []).find(x => x.id === id);
+      if (!r) return;
+      db.selectedId = id;
+      document.getElementById("f_name").value = r.name || "";
+      document.getElementById("f_phone").value = r.phone || "";
+      document.getElementById("f_prev").value = num(r.prev);
+      document.getElementById("f_curr").value = num(r.curr);
+      document.getElementById("f_pay").value = num(r.pay);
+      document.getElementById("f_price").value = num(r.price ?? db.settings?.defaultPrice ?? 1000);
+      document.getElementById("f_disc").value = num(r.disc);
+      document.getElementById("f_notes").value = r.notes || "";
+      document.getElementById("selStatus").textContent = `محدد: ${r.name}`;
+      calcPreview();
+      renderRows();
+    }
+
+    function clearInputs() {
+      db.selectedId = null;
+      document.getElementById("f_name").value = "";
+      document.getElementById("f_phone").value = "";
+      document.getElementById("f_prev").value = "0";
+      document.getElementById("f_curr").value = "0";
+      document.getElementById("f_pay").value = "0";
+      document.getElementById("f_price").value = String(db.settings?.defaultPrice ?? 1000);
+      document.getElementById("f_disc").value = "0";
+      document.getElementById("f_notes").value = "";
+      document.getElementById("selStatus").textContent = "سجل جديد";
+      calcPreview();
+      renderRows();
+    }
+
+    function addItem() {
+      const name = document.getElementById("f_name").value.trim();
+      if (!name) return alert("الرجاء إدخال اسم المشترك.");
+      const mName = document.getElementById("mNameInput").value.trim() || inferArabicMonthName(db.month);
+      if (mName) db.monthNames[db.month] = mName;
+      if (!db.data[db.month]) db.data[db.month] = [];
+      db.data[db.month].push({
+        id: Date.now(),
+        name,
+        phone: document.getElementById("f_phone").value.trim(),
+        prev: num(document.getElementById("f_prev").value),
+        curr: num(document.getElementById("f_curr").value),
+        pay: num(document.getElementById("f_pay").value),
+        price: num(document.getElementById("f_price").value || db.settings?.defaultPrice || 1000),
+        disc: num(document.getElementById("f_disc").value),
+        notes: document.getElementById("f_notes").value.trim()
+      });
+      persist();
+      clearInputs();
+      renderRows();
+    }
+
+    function saveItem() {
+      if (!db.selectedId) return alert("اختر مشتركاً من الجدول أولاً.");
+      const r = (db.data[db.month] || []).find(x => x.id === db.selectedId);
+      if (!r) return;
+      const name = document.getElementById("f_name").value.trim();
+      if (!name) return alert("الرجاء إدخال اسم المشترك.");
+      r.name = name;
+      r.phone = document.getElementById("f_phone").value.trim();
+      r.prev = num(document.getElementById("f_prev").value);
+      r.curr = num(document.getElementById("f_curr").value);
+      r.pay = num(document.getElementById("f_pay").value);
+      r.price = num(document.getElementById("f_price").value || db.settings?.defaultPrice || 1000);
+      r.disc = num(document.getElementById("f_disc").value);
+      r.notes = document.getElementById("f_notes").value.trim();
+      persist();
+      renderRows();
+      alert("تم حفظ التعديل.");
+    }
+
+    function delItem() {
+      if (!db.selectedId) return alert("اختر سجلاً لحذفه.");
+      if (!confirm("هل أنت متأكد من حذف هذا السجل؟")) return;
+      db.data[db.month] = (db.data[db.month] || []).filter(x => x.id !== db.selectedId);
+      db.checkedIds = (db.checkedIds || []).filter(id => id !== db.selectedId);
+      persist();
+      clearInputs();
+      renderRows();
+    }
+
+    function carryMonth() {
+      const parts = db.month.split("-");
+      if (parts.length !== 2) return;
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const nextM = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
+      if (!confirm(`ترحيل إجمالي المدفوع من ${getMonthLabel(db.month)} إلى الوحدات السابقة في ${nextM}؟`)) return;
+      db.data[nextM] = (db.data[db.month] || []).map((r, idx) => {
+        const { paidUnits } = rowCalc(r);
+        return {
+          id: Date.now() + idx,
+          name: r.name,
+          phone: r.phone || "",
+          prev: paidUnits,
+          curr: num(r.curr),
+          pay: 0,
+          price: num(r.price || db.settings?.defaultPrice || 1000),
+          disc: 0,
+          notes: ""
+        };
+      });
+      db.month = nextM;
+      const nextMonthName = inferArabicMonthName(nextM);
+      if (nextMonthName) db.monthNames[nextM] = nextMonthName;
+      document.getElementById("mInput").value = nextM;
+      document.getElementById("mNameInput").value = nextMonthName;
+      persist();
+      clearInputs();
+      refreshSavedMonthsDropdown();
+      renderRows();
+      alert(`تم الترحيل إلى شهر ${getMonthLabel(nextM)}`);
+    }
+
+    function openNoteModal() {
+      document.getElementById("bulkNoteText").value = document.getElementById("f_notes").value.trim();
+      document.getElementById("noteModal").style.display = "block";
+    }
+
+    function applyNoteToScope() {
+      const note = document.getElementById("bulkNoteText").value.trim();
+      const scope = document.getElementById("noteScope").value;
+      const list = db.data[db.month] || [];
+      if (!list.length) return alert("لا توجد سجلات في الشهر الحالي.");
+
+      let targets = [];
+      if (scope === "all") {
+        targets = list;
+      } else if (scope === "checked") {
+        const set = new Set(db.checkedIds || []);
+        targets = list.filter(r => set.has(r.id));
+        if (!targets.length) return alert("لم تحدد أي مشترك عبر مربعات الاختيار.");
+      } else {
+        if (!db.selectedId) return alert("اختر مشتركاً من الجدول أولاً.");
+        const one = list.find(r => r.id === db.selectedId);
+        if (one) targets = [one];
+      }
+
+      targets.forEach(r => { r.notes = note; });
+      if (db.selectedId && targets.some(t => t.id === db.selectedId)) {
+        document.getElementById("f_notes").value = note;
+      }
+      persist();
+      renderRows();
+      hideModal("noteModal");
+      alert(`تم تطبيق الملاحظة على ${targets.length} مشترك.`);
+    }
+
+    function saveSheetPdf() {
+      const list = db.data[db.month] || [];
+      if (!list.length) return alert("لا توجد بيانات في الكشف لحفظها PDF.");
+      const org = db.settings?.orgName || "مشروع الماء";
+      const label = getMonthLabel(db.month);
+      let tPrev = 0, tCurr = 0, tCons = 0, tPaid = 0, tRecv = 0;
+
+      const rowsHtml = list.map((r, idx) => {
+        const { cons, paidUnits, recv } = rowCalc(r);
+        tPrev += num(r.prev);
+        tCurr += num(r.curr);
+        tCons += cons;
+        tPaid += paidUnits;
+        tRecv += recv;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${r.name || ""}</td>
+            <td>${r.phone || ""}</td>
+            <td>${num(r.prev)}</td>
+            <td>${num(r.curr)}</td>
+            <td>${cons}</td>
+            <td>${num(r.pay)}</td>
+            <td>${paidUnits}</td>
+            <td>${num(r.price)}</td>
+            <td>${num(r.disc).toFixed(2)}</td>
+            <td>${recv.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td>${r.notes || ""}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const target = document.getElementById("pdfSheetTarget");
+      target.innerHTML = `
+        <div style="text-align:center; margin-bottom:10px;">
+          <h2 style="margin:0 0 4px;">${org} — كشف المشتركين</h2>
+          <div style="font-size:12px;">الشهر: ${label} | التاريخ: ${new Date().toISOString().slice(0, 10)} | المستخدم: ${db.user}</div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:11px; direction:rtl;">
+          <thead>
+            <tr style="background:#E2E8F0;">
+              <th style="border:1px solid #334155; padding:4px;">م</th>
+              <th style="border:1px solid #334155; padding:4px;">اسم المشترك</th>
+              <th style="border:1px solid #334155; padding:4px;">الهاتف</th>
+              <th style="border:1px solid #334155; padding:4px;">السابق</th>
+              <th style="border:1px solid #334155; padding:4px;">الحالي</th>
+              <th style="border:1px solid #334155; padding:4px;">الاستهلاك</th>
+              <th style="border:1px solid #334155; padding:4px;">سيدفع</th>
+              <th style="border:1px solid #334155; padding:4px;">المدفوع</th>
+              <th style="border:1px solid #334155; padding:4px;">سعر الوحدة</th>
+              <th style="border:1px solid #334155; padding:4px;">الخصم</th>
+              <th style="border:1px solid #334155; padding:4px;">المستلم</th>
+              <th style="border:1px solid #334155; padding:4px;">ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="margin-top:8px; font-size:12px; font-weight:700; text-align:center;">
+          الإجمالي العام | السابق: ${tPrev} | الحالي: ${tCurr} | الاستهلاك: ${tCons} | المدفوع: ${tPaid} | المستلم: ${tRecv.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+        </div>
+      `;
+
+      document.body.classList.add("printing-sheet");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-sheet"), 600);
+    }
+
+    function printReceiptNow() {
+      document.body.classList.remove("printing-sheet");
+      window.print();
+    }
+
+    function showReceipt(mode = "80mm") {
+      if (!db.selectedId) return alert("حدد مشتركاً من الجدول أولاً.");
+      const r = (db.data[db.month] || []).find(x => x.id === db.selectedId);
+      if (!r) return;
+      const { cons, paidUnits, recv } = rowCalc(r);
+      setMode(mode);
+      document.getElementById("recMeta").textContent =
+        `الشهر: ${getMonthLabel(db.month)} | التاريخ: ${new Date().toISOString().slice(0, 10)} | المستخدم: ${db.user}`;
+      document.getElementById("recTable").innerHTML = `
+        <tr><th>اسم المشترك</th><td>${r.name || "-"}</td></tr>
+        <tr><th>رقم الهاتف</th><td>${r.phone || "-"}</td></tr>
+        <tr><th>الوحدات السابقة</th><td>${num(r.prev)}</td></tr>
+        <tr><th>الوحدات الحالية</th><td>${num(r.curr)}</td></tr>
+        <tr><th>الاستهلاك</th><td>${cons}</td></tr>
+        <tr><th>كم سيدفع (وحدات)</th><td>${num(r.pay)}</td></tr>
+        <tr class="receipt-total"><th>إجمالي المدفوع</th><td>${paidUnits}</td></tr>
+        <tr><th>مبلغ الوحدة</th><td>${num(r.price).toLocaleString("en-US", { minimumFractionDigits: 2 })}</td></tr>
+        <tr><th>الخصم</th><td>${num(r.disc).toLocaleString("en-US", { minimumFractionDigits: 2 })}</td></tr>
+        <tr class="receipt-total"><th>المبلغ المستلم</th><td>${recv.toLocaleString("en-US", { minimumFractionDigits: 2 })}</td></tr>
+        <tr><th>ملاحظات</th><td>${r.notes || "-"}</td></tr>
+      `;
+      document.getElementById("recModal").style.display = "block";
+    }
+
+    function setMode(mode) {
+      const el = document.getElementById("printTarget");
+      el.classList.remove("r-80", "r-58");
+      el.classList.add(mode === "58mm" ? "r-58" : "r-80");
+    }
+
+    function buildExportPayload() {
+      return JSON.stringify({
+        source: "WaterAppV10_Mobile",
+        month: db.month,
+        monthName: getMonthLabel(db.month),
+        user: db.user,
+        items: db.data[db.month] || []
+      }, null, 2);
+    }
+
+    function showSync() {
+      document.getElementById("expArea").value = buildExportPayload();
+      document.getElementById("impArea").value = "";
+      document.getElementById("syncModal").style.display = "block";
+    }
+
+    function copyExp() {
+      const box = document.getElementById("expArea");
+      box.select();
+      document.execCommand("copy");
+      alert("تم نسخ كود البيانات.");
+    }
+
+    function downloadSyncJson() {
+      const blob = new Blob([buildExportPayload()], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `water_sync_${db.month}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function readJsonFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("impArea").value = reader.result || "";
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function applyImp() {
+      const raw = document.getElementById("impArea").value.trim();
+      if (!raw) return alert("الصق الكود أو اختر ملف JSON أولاً.");
+      try {
+        const p = JSON.parse(raw);
+        const m = p.month || db.month;
+        const rawItems = Array.isArray(p) ? p : (Array.isArray(p.items) ? p.items : (Array.isArray(p.records) ? p.records : []));
+        db.month = m;
+        document.getElementById("mInput").value = m;
+        db.data[m] = rawItems.map((it, idx) => ({
+          id: it.id || (Date.now() + idx),
+          name: it.name || it.subscriber_name || "",
+          phone: it.phone || it.phone_number || "",
+          prev: num(it.prev ?? it.prev_units ?? it.previous_units),
+          curr: num(it.curr ?? it.curr_units ?? it.current_units),
+          pay: num(it.pay ?? it.pay_units ?? it.units_to_pay),
+          price: num(it.price ?? it.unit_price ?? db.settings?.defaultPrice ?? 1000),
+          disc: num(it.disc ?? it.discount),
+          notes: it.notes || ""
+        }));
+        persist();
+        renderRows();
+        hideModal("syncModal");
+        alert(`تم استيراد ${db.data[m].length} سجل لشهر ${m}.`);
+      } catch (e) {
+        alert("تعذر قراءة بيانات JSON.");
+      }
+    }
+
+    function normPhone(p) {
+      let d = (p || "").replace(/\D/g, "");
+      if (d.startsWith("00")) d = d.slice(2);
+      if (d.length === 9 && d.startsWith("7")) d = "967" + d;
+      else if (d.length === 10 && d.startsWith("07")) d = "967" + d.slice(1);
+      return d;
+    }
+
+    function formatCustomMsg(tpl, r) {
+      const { cons, paidUnits, recv } = rowCalc(r);
+      const noteLine = r.notes ? `ملاحظة: ${r.notes}` : "";
+      return String(tpl || DEFAULT_MSG_TPL)
+        .replace(/\{الاسم\}/g, r.name || "")
+        .replace(/\{الشهر\}/g, getMonthLabel(db.month))
+        .replace(/\{السابق\}/g, String(num(r.prev)))
+        .replace(/\{الحالي\}/g, String(num(r.curr)))
+        .replace(/\{الاستهلاك\}/g, String(cons))
+        .replace(/\{المدفوع\}/g, String(paidUnits))
+        .replace(/\{المبلغ\}/g, recv.toFixed(2))
+        .replace(/\{ملاحظات\}/g, noteLine)
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    function getRecipientsByScope(scope) {
+      const list = db.data[db.month] || [];
+      if (scope === "all") return list;
+      const set = new Set(db.checkedIds || []);
+      const checkedList = list.filter(r => set.has(r.id));
+      if (checkedList.length) return checkedList;
+      if (db.selectedId) {
+        const one = list.find(r => r.id === db.selectedId);
+        if (one) return [one];
+      }
+      return [];
+    }
+
+    function openMsgModal(channel) {
+      activeMsgChannel = channel;
+      document.getElementById("msgModalTitle").textContent =
+        channel === "wa" ? "💬 إرسال واتساب للمشتركين" : "✉️ إرسال رسائل SMS للمشتركين";
+      const btn = document.getElementById("sendMsgActionBtn");
+      btn.className = channel === "wa" ? "btn btn-wa" : "btn btn-sms";
+      btn.textContent = channel === "wa" ? "إرسال عبر واتساب" : "إرسال عبر SMS";
+      document.getElementById("msgTemplateInput").value = db.settings?.msgTemplate || DEFAULT_MSG_TPL;
+      document.getElementById("batchLinksBox").innerHTML = "";
+      refreshMsgPreview();
+      document.getElementById("msgModal").style.display = "block";
+    }
+
+    function refreshMsgPreview() {
+      const scope = document.getElementById("msgTargetScope").value;
+      const tpl = document.getElementById("msgTemplateInput").value;
+      const recs = getRecipientsByScope(scope);
+      const sample = recs[0] || {
+        name: "اسم المشترك",
+        prev: 0,
+        curr: 0,
+        pay: 0,
+        price: db.settings?.defaultPrice || 1000,
+        disc: 0,
+        notes: ""
+      };
+      document.getElementById("msgPreviewBox").textContent = formatCustomMsg(tpl, sample);
+    }
+
+    function saveCustomTemplate() {
+      db.settings.msgTemplate = document.getElementById("msgTemplateInput").value || DEFAULT_MSG_TPL;
+      persist();
+      alert("تم حفظ مضمون الرسالة كقالب افتراضي.");
+    }
+
+    function executeMsgSend() {
+      const scope = document.getElementById("msgTargetScope").value;
+      const tpl = document.getElementById("msgTemplateInput").value || DEFAULT_MSG_TPL;
+      const recs = getRecipientsByScope(scope);
+      if (!recs.length) {
+        return alert("اختر مشتركاً أو حدد مشتركين بالمربعات أو اختر (جميع المشتركين).");
+      }
+
+      const valid = recs
+        .map(r => ({ r, ph: normPhone(r.phone) }))
+        .filter(x => x.ph);
+
+      if (!valid.length) return alert("لا توجد أرقام هواتف صالحة للمشتركين المحددين.");
+
+      if (valid.length === 1) {
+        const { r, ph } = valid[0];
+        const body = formatCustomMsg(tpl, r);
+        if (activeMsgChannel === "wa") {
+          window.open(`https://wa.me/${ph}?text=${encodeURIComponent(body)}`, "_blank");
+        } else {
+          window.location.href = `sms:+${ph}?body=${encodeURIComponent(body)}`;
+        }
+        return;
+      }
+
+      const box = document.getElementById("batchLinksBox");
+      box.innerHTML = `<div style="width:100%; font-size:11px; font-weight:700; color:var(--text-dark);">تم تجهيز ${valid.length} رسالة — اضغط على كل زر لإرسالها:</div>`;
+      valid.forEach(({ r, ph }, i) => {
+        const body = formatCustomMsg(tpl, r);
+        const url = activeMsgChannel === "wa"
+          ? `https://wa.me/${ph}?text=${encodeURIComponent(body)}`
+          : `sms:+${ph}?body=${encodeURIComponent(body)}`;
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.className = activeMsgChannel === "wa" ? "btn btn-wa" : "btn btn-sms";
+        a.textContent = `${i + 1}. ${r.name || ph}`;
+        box.appendChild(a);
+      });
+    }
+
+    function hideModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    boot();
+  </script>
+</body>
+</html>
